@@ -13,6 +13,7 @@ export interface AppointmentInProgress {
     tecnologia: string;
     producto: string;
     contenedor: string;
+    posicion: string | null;
     nave: string;
     carreta: string;
     tipo: string;

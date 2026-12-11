@@ -16,6 +16,25 @@ const mountTable = (appointments: AppointmentInProgress[]) => mount(AppointmentT
 const ids = (wrapper: ReturnType<typeof mountTable>) => wrapper.findAll('.cell-cita').map(cell => cell.text());
 
 describe('appointment table local sorting', () => {
+  it('places container and sortable position after booking and shows missing positions last', async () => {
+    const wrapper = mountTable([
+      appointment('A', { booking: 'BOOK', contenedor: 'CONT', posicion: 'VISIT10' }),
+      appointment('B', { posicion: null }),
+      appointment('C', { posicion: 'VISIT2' }),
+    ]);
+    const labels = wrapper.findAll('th').map(cell => cell.get('button span').text());
+    const bookingIndex = labels.indexOf('Booking');
+    expect(labels.slice(bookingIndex, bookingIndex + 3)).toEqual(['Booking', 'Contenedor', 'Posición']);
+    expect(wrapper.findAll('tbody tr')[0]!.findAll('td').slice(bookingIndex, bookingIndex + 3).map(cell => cell.text())).toEqual(['BOOK', 'CONT', 'VISIT10']);
+    expect(wrapper.findAll('.cell-posicion')[1]!.text()).toBe('—');
+    expect(wrapper.findAll('article')[0]!.get('.detail-data').text()).toContain('PosiciónVISIT10');
+    const button = wrapper.get('.col-posicion button');
+    await button.trigger('click');
+    expect(ids(wrapper)).toEqual(['C', 'A', 'B']);
+    await button.trigger('click');
+    expect(ids(wrapper)).toEqual(['A', 'C', 'B']);
+  });
+
   it('shows appointment date in mobile headings and moves its number into details', () => {
     const wrapper = mountTable([
       appointment('123', { fechaCita: '2026-11-25T14:30:00' }),

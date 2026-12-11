@@ -60,6 +60,7 @@
           </template>
           <div><dt>Carreta</dt><dd>{{ appointment.carreta || '—' }}</dd></div>
           <template v-if="mode === 'in-progress'">
+            <div><dt>Posición</dt><dd>{{ ('posicion' in appointment ? appointment.posicion : null) || '—' }}</dd></div>
             <div><dt>Número de cita</dt><dd>{{ appointment.cita || '—' }}</dd></div>
             <div><dt>Ingreso a etapa</dt><dd>{{ formatFecha('fechaStage' in appointment ? appointment.fechaStage : null) }}</dd></div>
           </template>

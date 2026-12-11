@@ -72,12 +72,13 @@
           </td>
           <td>{{ appt.linea || '—' }}</td>
           <td>{{ appt.booking || '—' }}</td>
+          <td class="cell-contenedor">{{ appt.contenedor || '—' }}</td>
+          <td class="cell-posicion">{{ appt.posicion || '—' }}</td>
           <td>{{ appt.tecnologia || '—' }}</td>
           <td>{{ appt.puertoDescarga || '—' }}</td>
           <td>{{ appt.placa || '—' }}</td>
           <td class="cell-cliente">{{ appt.cliente || '—' }}</td>
           <td>{{ appt.producto || '—' }}</td>
-          <td class="cell-contenedor">{{ appt.contenedor || '—' }}</td>
           <td class="cell-nave">{{ appt.nave || '—' }}</td>
           <td>
             <span class="tipo-badge">{{ appt.tipo || '—' }}</span>
@@ -163,6 +164,16 @@ const columns: { key: SortKey; label: string; className: string }[] = [
     "className": "col-booking"
   },
   {
+    "key": "contenedor",
+    "label": "Contenedor",
+    "className": "col-contenedor"
+  },
+  {
+    "key": "posicion",
+    "label": "Posición",
+    "className": "col-posicion"
+  },
+  {
     "key": "tecnologia",
     "label": "Tec.",
     "className": "col-tecnologia"
@@ -186,11 +197,6 @@ const columns: { key: SortKey; label: string; className: string }[] = [
     "key": "producto",
     "label": "Producto",
     "className": "col-producto"
-  },
-  {
-    "key": "contenedor",
-    "label": "Contenedor",
-    "className": "col-contenedor"
   },
   {
     "key": "nave",

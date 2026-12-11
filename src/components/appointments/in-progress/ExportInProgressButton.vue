@@ -68,8 +68,8 @@ const handleExport = async () => {
     // Encabezados
     const headers = [
       'Cita', 'Fecha Cita', 'Fecha Stage', 'Stage', 'Tiempo',
-      'Línea', 'Booking', 'Placa', 'Cliente', 'Tecnología',
-      'Producto', 'Contenedor', 'Nave', 'Tipo',
+      'Línea', 'Booking', 'Contenedor', 'Posición', 'Placa', 'Cliente', 'Tecnología',
+      'Producto', 'Nave', 'Tipo',
     ];
 
     // Filas de datos
@@ -81,11 +81,12 @@ const handleExport = async () => {
       formatTiempo(appt.tiempo),
       appt.linea || '',
       appt.booking || '',
+      appt.contenedor || '',
+      appt.posicion || '',
       appt.placa || '',
       appt.cliente || '',
       appt.tecnologia || '',
       appt.producto || '',
-      appt.contenedor || '',
       appt.nave || '',
       appt.tipo || '',
     ]);
@@ -141,11 +142,12 @@ const handleExport = async () => {
       { wch: 10 }, // Tiempo
       { wch: 18 }, // Línea
       { wch: 15 }, // Booking
+      { wch: 16 }, // Contenedor
+      { wch: 18 }, // Posición
       { wch: 12 }, // Placa
       { wch: 25 }, // Cliente
       { wch: 14 }, // Tecnología
       { wch: 18 }, // Producto
-      { wch: 16 }, // Contenedor
       { wch: 22 }, // Nave
       { wch: 10 }, // Tipo
     ];
